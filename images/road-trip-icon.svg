@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- The app logo: the letter R drawn as a route of three days, with a stop where each day
+       starts and ends. public/icon.svg is a simpler drawing for tiny sizes. -->
+  <rect width="512" height="512" rx="116" fill="#18181b" />
+  <g fill="none" stroke-width="50" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M160 384V130" stroke="#3b82f6" />
+    <path d="M160 130H272A70 70 0 0 1 272 270H250" stroke="#f97316" />
+    <path d="M250 270L350 384" stroke="#22c55e" />
+  </g>
+  <g fill="#18181b" stroke="#fff" stroke-width="20">
+    <circle cx="160" cy="384" r="30" />
+    <circle cx="160" cy="130" r="30" />
+    <circle cx="250" cy="270" r="30" />
+    <circle cx="350" cy="384" r="30" />
+  </g>
+</svg>

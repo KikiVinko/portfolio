@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kristjan Vinko · Portfolio</title>
+  <meta name="description" content="Kristjan Vinko, IT student at the University of Maribor. Apps, games and robot programming: Road Trip Planner, Kalana Island, Robot Sanding Cell, Skill Tree Builder, Autospotter, Image Injector, BB-8, Inflate a Pet, Steal a Package and The Hive.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23111'/><path d='M16 46C16 28 48 38 48 18' fill='none' stroke='%236b93ff' stroke-width='7' stroke-linecap='round'/><circle cx='16' cy='47' r='7' fill='white'/><circle cx='48' cy='17' r='7' fill='white'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #000;
+      --bg-2: #0b0b0b;
+      --card: #121212;
+      --card-2: #1a1a1a;
+      --line: #262626;
+      --text: #f5f5f5;
+      --muted: #a0a0a0;
+
+      /* route colours, taken from the Road Trip Planner map */
+      --blue: #6b93ff;
+      --orange: #f2691c;
+      --green: #22b455;
+      --purple: #9b45f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+      -webkit-font-smoothing: antialiased; overflow-x: clip;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    h1, h2, h3, .btn, .stat b, .nav-name { font-family: "Unbounded", "Inter", sans-serif; }
+    ::selection { background: #fff; color: #000; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+    .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+
+    /* ---------- NAV ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(0, 0, 0, .78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid #161616;
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
+    .nav-name { font-weight: 700; font-size: 1.1rem; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
+    nav ul { display: flex; gap: 4px; list-style: none; align-items: center; }
+    nav ul a {
+      display: block; text-decoration: none; font-weight: 600; color: var(--muted); font-size: .95rem;
+      padding: 9px 14px; border-radius: 999px; transition: color .2s, background .2s;
+    }
+    nav ul a:hover { color: var(--text); background: #161616; }
+    nav ul a.nav-cta { background: #fff; color: #000; }
+    nav ul a.nav-cta:hover { background: #ddd; }
+
+    /* ---------- BUTTONS ---------- */
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      font-weight: 700; font-size: .92rem; text-decoration: none;
+      padding: 14px 24px; border-radius: 999px; border: 1px solid transparent;
+      transition: transform .15s, background .2s, border-color .2s, filter .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-white { background: #fff; color: #000; }
+    .btn-white:hover { background: #e6e6e6; }
+    .btn-ghost { border-color: #3a3a3a; color: var(--text); }
+    .btn-ghost:hover { border-color: #fff; }
+    .btn-play { background: var(--accent); color: #000; }
+    .btn-play:hover { filter: brightness(1.1); }
+
+    /* ---------- HERO ---------- */
+    .hero { padding: 56px 0 70px; }
+    .hero .wrap { display: grid; grid-template-columns: 1fr 1.05fr; gap: 40px; align-items: center; }
+    .hero h1 {
+      font-size: clamp(2.9rem, 7vw, 5.6rem); font-weight: 900;
+      line-height: .95; letter-spacing: -.05em; margin-bottom: 24px;
+    }
+    .hero .lead { font-size: 1.2rem; color: #cbcbcb; max-width: 460px; margin-bottom: 32px; }
+
+    /* The route: one stop per project. The road winds by itself, four stops in a row
+       (three on phones). To add a project, just add another .stop link. */
+    .route {
+      --icon: 80px; --road: 9px; --row: 164px;
+      display: grid; grid-auto-flow: dense; grid-auto-rows: var(--row);
+      width: 100%; max-width: 600px; justify-self: end;
+    }
+    .stop {
+      position: relative; text-decoration: none; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 9px;
+    }
+    .stop img {
+      position: relative; z-index: 1; flex: none; width: var(--icon); height: var(--icon);
+      border-radius: 28%; border: 4px solid var(--c); background: #000; transition: transform .2s;
+    }
+    .stop:hover img { transform: scale(1.07); }
+    .stop span { max-width: calc(100% - 28px); font-weight: 700; font-size: .9rem; line-height: 1.25; }
+    .stop small { display: block; color: var(--muted); font-weight: 500; font-size: .82rem; margin-top: 2px; }
+    .stop::before { /* the road to the next stop */
+      content: ""; position: absolute; left: 50%; width: 100%;
+      top: calc((var(--icon) - var(--road)) / 2); height: var(--road); background: var(--c);
+    }
+    .stop:last-child::before { display: none; }
+
+    @media (min-width: 561px) {
+      .route { grid-template-columns: repeat(4, 1fr); }
+      .stop:nth-child(8n+1), .stop:nth-child(8n+8) { grid-column: 1; }
+      .stop:nth-child(8n+2), .stop:nth-child(8n+7) { grid-column: 2; }
+      .stop:nth-child(8n+3), .stop:nth-child(8n+6) { grid-column: 3; }
+      .stop:nth-child(8n+4), .stop:nth-child(8n+5) { grid-column: 4; }
+      .stop:nth-child(8n+5)::before, .stop:nth-child(8n+6)::before, .stop:nth-child(8n+7)::before { left: -50%; }
+      .stop:nth-child(4n)::before { /* U-turn at the end of a row */
+        width: 50%; height: calc(var(--row) + var(--road)); background: none;
+        border: var(--road) solid var(--c); border-left: 0; border-radius: 0 60px 60px 0;
+      }
+      .stop:nth-child(8n)::before { left: 0; border-left: var(--road) solid var(--c); border-right: 0; border-radius: 60px 0 0 60px; }
+    }
+    @media (max-width: 560px) {
+      .route { --icon: 62px; --road: 7px; --row: 136px; grid-template-columns: repeat(3, 1fr); }
+      .stop span { max-width: calc(100% - 20px); font-size: .82rem; }
+      .stop img { border-width: 3px; }
+      .stop:nth-child(6n+1), .stop:nth-child(6n+6) { grid-column: 1; }
+      .stop:nth-child(6n+2), .stop:nth-child(6n+5) { grid-column: 2; }
+      .stop:nth-child(6n+3), .stop:nth-child(6n+4) { grid-column: 3; }
+      .stop:nth-child(6n+4)::before, .stop:nth-child(6n+5)::before { left: -50%; }
+      .stop:nth-child(3n)::before {
+        width: 50%; height: calc(var(--row) + var(--road)); background: none;
+        border: var(--road) solid var(--c); border-left: 0; border-radius: 0 44px 44px 0;
+      }
+      .stop:nth-child(6n)::before { left: 0; border-left: var(--road) solid var(--c); border-right: 0; border-radius: 44px 0 0 44px; }
+    }
+
+    /* ---------- SECTIONS ---------- */
+    section { padding: 84px 0; }
+    .section-head { margin-bottom: 40px; display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
+    h2 { font-size: clamp(1.9rem, 4.6vw, 3.1rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.08; }
+    .section-head p { color: var(--muted); max-width: 400px; }
+
+    /* ---------- PROJECT CARDS (same style as the wckds site) ---------- */
+    .project {
+      --accent: #fff;
+      position: relative; display: grid; grid-template-columns: 1.25fr 1fr;
+      background: var(--card); border: 1px solid var(--line); border-radius: 30px; overflow: hidden;
+      transition: border-color .3s;
+    }
+    .project + .project { margin-top: 28px; }
+    .project:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+    .project::before { /* accent glow */
+      content: ""; position: absolute; width: 500px; height: 500px; right: -180px; top: -220px;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%);
+      pointer-events: none;
+    }
+    .project.trip    { --accent: #6b93ff; }
+    .project.kalana  { --accent: #ff8f45; }
+    .project.robot   { --accent: #ffd21f; }
+    .project.bb8     { --accent: #ff7a33; }
+    .project.skilltree { --accent: #ffb454; }
+    .project.autospotter { --accent: #ff5247; }
+    .project.injector { --accent: #3fce7c; }
+    .project.inflate { --accent: #ff5864; }
+    .project.steal   { --accent: #ffc531; }
+    .project.hive    { --accent: #ffa928; }
+
+    .project.flip { grid-template-columns: 1fr 1.25fr; }
+    .project.flip .media { order: 2; }
+    .project.flip .body { padding: 34px 22px 32px 36px; }
+    .project.flip::before { right: auto; left: -180px; }
+
+    .media { position: relative; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .stage { position: relative; display: block; width: 100%; padding: 0; border: 0; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000; cursor: zoom-in; }
+    .stage img { width: 100%; height: 100%; object-fit: cover; }
+    .stage.video::after, .thumbs [data-video]::after { /* play button */
+      content: ""; position: absolute; inset: 0; margin: auto; width: 78px; height: 78px; border-radius: 50%;
+      background: var(--accent) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 6.5v11l9-5.5z'/></svg>") center / 62% no-repeat;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, .5); transition: transform .2s;
+    }
+    .stage.video { cursor: pointer; }
+    .stage.video:hover::after { transform: scale(1.08); }
+    .thumbs button { position: relative; }
+    .thumbs [data-video]::after { width: 30px; height: 30px; }
+    .caption { color: var(--muted); font-size: .9rem; padding: 0 4px; }
+    .thumbs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+    .thumbs button {
+      padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden;
+      background: none; cursor: pointer; opacity: .55; transition: opacity .2s, border-color .2s;
+    }
+    .thumbs button:hover { opacity: .9; }
+    .thumbs button.active { opacity: 1; border-color: var(--accent); }
+    .thumbs img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+
+    .body { position: relative; padding: 34px 36px 32px 22px; display: flex; flex-direction: column; }
+    .top { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+    .top img { width: 68px; height: 68px; border-radius: 18px; border: 1px solid var(--line); flex: none; }
+    .top h3 { font-size: 1.55rem; font-weight: 700; letter-spacing: -.03em; line-height: 1.15; }
+    .top small { color: var(--muted); font-weight: 500; font-size: .88rem; }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .badge {
+      font-size: .82rem; font-weight: 600; padding: 4px 12px; border-radius: 999px;
+      background: var(--card-2); color: #cfcfcf; border: 1px solid var(--line);
+    }
+    .badge.hot { background: var(--accent); color: #000; border-color: transparent; }
+    .body > p { color: #c8c8c8; margin-bottom: 18px; }
+    .features { list-style: none; display: grid; gap: 9px; margin-bottom: 24px; color: #d6d6d6; font-size: .96rem; }
+    .features li { position: relative; padding-left: 22px; }
+    .features li::before {
+      content: ""; position: absolute; left: 2px; top: .55em; width: 9px; height: 9px;
+      border-radius: 50%; background: var(--accent);
+    }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: auto 0 20px; }
+    .stat { background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+    .stat b { display: block; font-size: 1.15rem; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; }
+    .stat small { color: var(--muted); font-weight: 500; font-size: .82rem; }
+    .note { color: var(--muted); font-size: .9rem; }
+
+    /* small cards for smaller projects: the picture fills the top of the card, with a little text under it */
+    .small-projects { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .small-projects:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; }   /* four cards: two and two */
+    .project.small { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; margin: 0; border-radius: 24px; }
+    .small .media { padding: 0; gap: 0; }
+    .small .stage { border-radius: 0; border-bottom: 1px solid var(--line); }
+    .small .stage:focus-visible { outline-offset: -4px; }
+    .small .thumbs { grid-auto-columns: 62px; gap: 6px; padding: 12px 18px 0; }
+    .small .thumbs button { border-radius: 8px; }
+    .project.small .body { padding: 14px 20px 20px; }
+    .small .top { margin-bottom: 8px; }
+    .small .top h3 { font-size: 1.15rem; }
+    .small .body > p { margin-bottom: 16px; font-size: .96rem; }
+    .small .badges { margin: auto 0 0; gap: 6px; }
+    .small .badge { font-size: .78rem; padding: 3px 10px; }
+    @media (max-width: 960px) {
+      .small-projects { grid-template-columns: 1fr 1fr; }
+      .small-projects > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }   /* odd number of cards: the first one is wide */
+    }
+    @media (max-width: 600px) { .small-projects, .small-projects:has(> :nth-child(4):last-child) { grid-template-columns: minmax(0, 1fr); } }
+
+    /* three game cards side by side */
+    .games { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .games .project { grid-template-columns: 1fr; grid-template-rows: auto 1fr; margin: 0; }
+    .games .body { padding: 12px 22px 24px; }
+    .games .top { gap: 14px; margin-bottom: 14px; }
+    .games .top img { width: 54px; height: 54px; border-radius: 14px; }
+    .games .top h3 { font-size: 1.12rem; }
+    .games .stats { gap: 8px; }
+    .games .stat { padding: 10px 11px; }
+    .games .stat b { font-size: 1rem; }
+
+    /* wckds strip under the games */
+    .studio {
+      margin-top: 22px; padding: 22px 24px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+      background: var(--card); border: 1px solid var(--line); border-radius: 30px;
+    }
+    .studio img { width: 64px; height: 64px; border-radius: 16px; border: 1px solid var(--line); }
+    .studio div:not(.btns) { flex: 1 1 280px; }
+    .studio h3 { font-size: 1.2rem; letter-spacing: -.03em; }
+    .studio p { color: var(--muted); }
+
+    /* ---------- ABOUT ---------- */
+    #about { background: var(--bg-2); border-block: 1px solid #161616; }
+    .about { display: grid; grid-template-columns: 1fr 1.25fr; gap: 60px; align-items: start; }
+    .about p { color: #c8c8c8; font-size: 1.08rem; margin-bottom: 16px; }
+    .tools { margin-top: 28px; display: grid; gap: 16px; }
+    .tools div { display: grid; grid-template-columns: 90px 1fr; gap: 14px; align-items: baseline; }
+    .tools dt { font-weight: 600; }
+    .tools dd { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* ---------- CONTACT ---------- */
+    .contact { display: flex; justify-content: space-between; align-items: center; gap: 30px; flex-wrap: wrap; }
+    .contact p { color: var(--muted); margin-top: 12px; max-width: 460px; }
+
+    footer { padding: 30px 0 44px; color: #8a8a8a; font-size: .9rem; border-top: 1px solid #161616; }
+
+    /* ---------- LIGHTBOX ---------- */
+    dialog {
+      margin: auto; padding: 0; border: 0; background: none; cursor: zoom-out;
+      max-width: min(1600px, 96vw); max-height: 94vh;
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, .92); }
+    dialog img { max-height: 92vh; border-radius: 14px; }
+    dialog video { display: block; max-height: 88vh; max-width: 94vw; border-radius: 14px; background: #000; cursor: default; }
+    dialog iframe { display: block; border: 0; border-radius: 14px; height: min(88vh, 860px); aspect-ratio: 9 / 16; max-width: 94vw; background: #000; }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 960px) {
+      .games { grid-template-columns: 1fr; }
+      .project, .project.flip, .about, .hero .wrap { grid-template-columns: 1fr; }
+      .project.flip .media { order: 0; }
+      .project .body, .project.flip .body { padding: 14px 24px 26px; }
+      .about { gap: 24px; }
+      .hero { padding: 40px 0 50px; }
+      .route { justify-self: center; }
+    }
+    @media (max-width: 560px) {
+      section { padding: 60px 0; }
+      nav ul li:not(:last-child) { display: none; }
+      .wrap { width: calc(100% - 32px); }
+      .project { border-radius: 24px; }
+      .media { padding: 10px; }
+      .project .body, .project.flip .body { padding: 12px 18px 22px; }
+      .top h3 { font-size: 1.3rem; }
+      .stats { gap: 6px; }
+      .stat { padding: 10px; }
+      .tools div { grid-template-columns: 1fr; gap: 8px; }
+      .btn { padding: 14px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <a href="#top" class="nav-name">Kristjan Vinko</a>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a class="nav-cta" href="https://github.com/KikiVinko" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- =========================== HERO =========================== -->
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <h1>Hi, I'm Kristjan</h1>
+        <!-- ✏️ EDIT: your one-liner -->
+        <p class="lead">I'm an IT student at the University of Maribor. I make apps and games.</p>
+        <div class="btns">
+          <a class="btn btn-white" href="#projects">See my projects</a>
+          <a class="btn btn-ghost" href="https://github.com/KikiVinko" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <!-- A road trip through the projects, newest first. Each stop jumps to its card. -->
+      <div class="route">
+        <a class="stop" href="#road-trip-planner" style="--c: var(--blue)"><img src="images/road-trip-icon.svg" alt=""><span>Road Trip Planner<small>Web app</small></span></a>
+        <a class="stop" href="#inflate-a-pet" style="--c: var(--purple)"><img src="images/inflate-a-pet-icon.webp" alt=""><span>Inflate a Pet<small>Roblox</small></span></a>
+        <a class="stop" href="#steal-a-package" style="--c: var(--green)"><img src="images/steal-a-package-icon.webp" alt=""><span>Steal a Package<small>Roblox</small></span></a>
+        <a class="stop" href="#skill-tree-builder" style="--c: #ffb454"><img src="images/skill-tree-icon.svg" alt=""><span>Skill Tree Builder<small>Game tool</small></span></a>
+        <a class="stop" href="#image-injector" style="--c: #ef4444"><img src="images/injector-icon.svg" alt=""><span>Image Injector<small>Python</small></span></a>
+        <a class="stop" href="#the-hive" style="--c: #a3d93f"><img src="images/the-hive-icon.webp" alt=""><span>The Hive<small>Roblox</small></span></a>
+        <a class="stop" href="#kalana-island" style="--c: #12a5c9"><img src="images/kalana-icon.webp" alt=""><span>Kalana Island<small>Godot</small></span></a>
+        <a class="stop" href="#autospotter" style="--c: #f472b6"><img src="images/autospotter-icon.webp" alt=""><span>Autospotter<small>App design</small></span></a>
+        <a class="stop" href="#robot-cell" style="--c: #ffd21f"><img src="images/robot-icon.webp" alt=""><span>Robot Cell<small>Diploma</small></span></a>
+        <a class="stop" href="#bb-8" style="--c: var(--orange)"><img src="images/bb8-icon.webp" alt=""><span>BB-8<small>Robot</small></span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =========================== PROJECTS =========================== -->
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Projects</h2>
+          <p>Apps, tools and robot programming.</p>
+        </div>
+
+        <!-- ---------- ROAD TRIP PLANNER ----------
+             To add another project: copy this whole <article>, change the text and the images.
+             Every thumbnail needs data-src (the picture) and data-alt (the caption). -->
+        <article class="project trip" id="road-trip-planner">
+          <div class="media">
+            <button class="stage" aria-label="Open the picture full size"><img src="images/road-trip-1.webp" alt="A loop through the American West on the planner's map"></button>
+            <div class="thumbs">
+              <button class="active" data-src="images/road-trip-1.webp" data-alt="A loop through the American West on the planner's map" aria-label="Screenshot 1"><img src="images/road-trip-1.webp" alt=""></button>
+              <button data-src="images/road-trip-2.webp" data-alt="Day-by-day itinerary with the driving time between stops" aria-label="Screenshot 2"><img src="images/road-trip-2.webp" alt=""></button>
+              <button data-src="images/road-trip-3.webp" data-alt="Recap with distance, expenses and budget" aria-label="Screenshot 3"><img src="images/road-trip-3.webp" alt=""></button>
+              <button data-src="images/road-trip-4.webp" data-alt="A Pacific Coast Highway trip, one colour per day" aria-label="Screenshot 4"><img src="images/road-trip-4.webp" alt=""></button>
+            </div>
+            <p class="caption" aria-live="polite">A loop through the American West on the planner's map</p>
+          </div>
+          <div class="body">
+            <div class="top">
+              <img src="images/road-trip-icon.svg" alt="">
+              <div>
+                <h3>Road Trip Planner</h3>
+                <small>Web app</small>
+              </div>
+            </div>
+            <div class="badges">
+              <span class="badge">React</span>
+              <span class="badge">TypeScript</span>
+              <span class="badge">Tailwind CSS</span>
+              <span class="badge">MapLibre</span>
+            </div>
+            <p>Plan a whole road trip on one map. Add your stops, and the app draws the real driving route, splits it into days and adds up what the trip will cost.</p>
+            <ul class="features">
+              <li>Day-by-day itinerary with distance and driving time</li>
+              <li>Drag pins or the route line to change the way</li>
+              <li>Find hotels, campsites, food and fuel in the area</li>
+              <li>Track expenses for stays, fuel and flights against a budget</li>
+            </ul>
+            <!-- ✏️ When the app or its code is online, replace this note with a button:
+            <div class="btns"><a class="btn btn-play" href="https://YOUR-LINK" target="_blank" rel="noopener">Open the app</a></div> -->
+            <p class="note" style="margin: auto 0 0">Runs on my own computer for now, so there's no public link yet.</p>
+          </div>
+        </article>
+
+        <article class="project kalana flip" id="kalana-island">
+          <div class="media">
+            <button class="stage" aria-label="Open the picture full size"><img src="images/kalana-1.webp" alt="The Volcano, one of the meditation courses"></button>
+            <div class="thumbs">
+              <button class="active" data-src="images/kalana-1.webp" data-alt="The Volcano, one of the meditation courses" aria-label="Screenshot 1"><img src="images/kalana-1.webp" alt=""></button>
+              <button data-src="images/kalana-2.webp" data-alt="The Shore, chapter 1" aria-label="Screenshot 2"><img src="images/kalana-2.webp" alt=""></button>
+              <button data-src="images/kalana-3.webp" data-alt="The Godot template, before the script fills in the text" aria-label="Screenshot 3"><img src="images/kalana-3.webp" alt=""></button>
+              <button data-src="images/kalana-4.webp" data-alt="The script turned into data that times the subtitles and images" aria-label="Screenshot 4"><img src="images/kalana-4.webp" alt=""></button>
+            </div>
+            <p class="caption" aria-live="polite">The Volcano, one of the meditation courses</p>
+          </div>
+          <div class="body">
+            <div class="top">
+              <img src="images/kalana-icon.webp" alt="">
+              <div>
+                <h3>Kalana Island</h3>
+                <small>Client project</small>
+              </div>
+            </div>
+            <div class="badges">
+              <span class="badge">Godot</span>
+              <span class="badge">Python</span>
+              <span class="badge">ElevenLabs API</span>
+            </div>
+            <p>An automated video maker for a client’s meditation courses. The client puts in a script and gets back a finished video, ready to upload.</p>
+            <ul class="features">
+              <li>Python turns the script into a voice-over with ElevenLabs</li>
+              <li>It generates background images that match the script</li>
+              <li>Godot puts together the visuals, text, music and voice</li>
+              <li>The video is rendered and saved automatically</li>
+            </ul>
+            <p class="note" style="margin: auto 0 0">The system uses AI for the voice and images. I built the project itself without AI.</p>
+          </div>
+        </article>
+
+        <!-- Cards with a video: the first thumbnail has data-video, a YouTube ID or an .mp4 file in videos/.
+             Clicking the big picture then plays it. -->
+        <article class="project robot" id="robot-cell">
+          <div class="media">
+            <button class="stage video" aria-label="Play the robot video"><img src="images/robot-1.webp" alt="Watch the robot sand furniture parts"></button>
+            <div class="thumbs">
+              <button class="active" data-video="videos/robot.mp4" data-src="images/robot-1.webp" data-alt="Watch the robot sand furniture parts" aria-label="Video"><img src="images/robot-1.webp" alt=""></button>
+              <button data-src="images/robot-2.webp" data-alt="Sanding the edge of a round table top" aria-label="Photo 1"><img src="images/robot-2.webp" alt=""></button>
+              <button data-src="images/robot-3.webp" data-alt="Sanding a long beam" aria-label="Photo 2"><img src="images/robot-3.webp" alt=""></button>
+              <button data-src="images/robot-4.webp" data-alt="The work table tilts and turns, so the robot reaches every side" aria-label="Photo 3"><img src="images/robot-4.webp" alt=""></button>
+            </div>
+            <p class="caption" aria-live="polite">Watch the robot sand furniture parts</p>
+          </div>
+          <div class="body">
+            <div class="top">
+              <img src="images/robot-icon.webp" alt="">
+              <div>
+                <h3>Robot Sanding Cell</h3>
+                <small>Mechatronics diploma, 2024</small>
+              </div>
+            </div>
+            <div class="badges">
+              <span class="badge hot">Diploma</span>
+              <span class="badge">FANUC</span>
+              <span class="badge">Robot programming</span>
+            </div>
+            <p>An industrial robot that sands furniture parts at the company Stilles. I didn’t build the robot. I was the main person in charge of it when it was new, and I wrote many of its programs. My diploma is about this work.</p>
+            <ul class="features">
+              <li>FANUC M-710iC/50 robot with two work tables</li>
+              <li>Sands long beams and the edges of round table tops</li>
+              <li>Programs and subprograms for sanding different parts</li>
+              <li>The diploma covers setup, programming and sanding tools</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project bb8 flip" id="bb-8">
+          <div class="media">
+            <button class="stage video" aria-label="Play the BB-8 video"><img src="images/bb8-1.webp" alt="Watch BB-8 move, beep and flash"></button>
+            <div class="thumbs">
+              <button class="active" data-video="2b1m8h_14sY" data-src="images/bb8-1.webp" data-alt="Watch BB-8 move, beep and flash" aria-label="Video"><img src="images/bb8-1.webp" alt=""></button>
+              <button data-src="images/bb8-2.webp" data-alt="BB-8 next to the phone app that drives him" aria-label="Photo 1"><img src="images/bb8-2.webp" alt=""></button>
+              <button data-src="images/bb8-3.webp" data-alt="Inside the ball: frame, wheels and electronics" aria-label="Photo 2"><img src="images/bb8-3.webp" alt=""></button>
+              <button data-src="images/bb8-4.webp" data-alt="Presenting the code at the competition" aria-label="Photo 3"><img src="images/bb8-4.webp" alt=""></button>
+              <button data-src="images/bb8-5.webp" data-alt="Getting ready at the competition" aria-label="Photo 4"><img src="images/bb8-5.webp" alt=""></button>
+            </div>
+            <p class="caption" aria-live="polite">Watch BB-8 move, beep and flash</p>
+          </div>
+          <div class="body">
+            <div class="top">
+              <img src="images/bb8-icon.webp" alt="">
+              <div>
+                <h3>BB-8</h3>
+                <small>Final school project, 2022</small>
+              </div>
+            </div>
+            <div class="badges">
+              <span class="badge hot">4th place</span>
+              <span class="badge">C++</span>
+              <span class="badge">Arduino</span>
+              <span class="badge">Electronics</span>
+              <span class="badge">Blynk</span>
+            </div>
+            <p>A working BB-8 robot, built with a friend in our last year of secondary school. My friend focused on the structure, and I did the electronics and the code in C++. We took it to a competition and came 4th.</p>
+            <ul class="features">
+              <li>Rolls on motorised wheels hidden inside the ball</li>
+              <li>The head rotates</li>
+              <li>We drive it from a phone app made for the robot</li>
+              <li>Lights flash, and a red one follows his beeping</li>
+            </ul>
+            <div class="btns" style="margin-top: auto"><a class="btn btn-play" href="https://youtube.com/shorts/2b1m8h_14sY" target="_blank" rel="noopener">Watch on YouTube</a></div>
+          </div>
+        </article>
+
+        <!-- Smaller projects. Copy an <article> in here to add one: three fit side by side. -->
+        <div class="small-projects">
+          <article class="project small skilltree" id="skill-tree-builder">
+            <div class="media">
+              <button class="stage" aria-label="Open the picture full size"><img src="images/skill-tree-1.webp" alt="The Hive’s skill tree, with every unlock as a node"></button>
+              <div class="thumbs">
+                <button class="active" data-src="images/skill-tree-1.webp" data-alt="The Hive’s skill tree, with every unlock as a node" aria-label="Screenshot 1"><img src="images/skill-tree-1.webp" alt=""></button>
+                <button data-src="images/skill-tree-2.webp" data-alt="The recipe graph, showing what Chocolate ice cream needs" aria-label="Screenshot 2"><img src="images/skill-tree-2.webp" alt=""></button>
+                <button data-src="images/skill-tree-3.webp" data-alt="The table with all the items in the game" aria-label="Screenshot 3"><img src="images/skill-tree-3.webp" alt=""></button>
+              </div>
+            </div>
+            <div class="body">
+              <div class="top">
+                <div><h3>Skill Tree Builder</h3><small>Tool for my game The Hive, 2026</small></div>
+              </div>
+              <p>Plans when the game's 80+ items unlock, so players never get stuck.</p>
+              <div class="badges"><span class="badge">JavaScript</span><span class="badge">HTML and CSS</span><span class="badge">Game design</span></div>
+            </div>
+          </article>
+
+          <article class="project small autospotter" id="autospotter">
+            <div class="media">
+              <button class="stage" aria-label="Open the picture full size"><img src="images/autospotter-1.webp" alt="The map, and a car someone spotted"></button>
+              <div class="thumbs">
+                <button class="active" data-src="images/autospotter-1.webp" data-alt="The map, and a car someone spotted" aria-label="Screenshot 1"><img src="images/autospotter-1.webp" alt=""></button>
+                <button data-src="images/autospotter-2.webp" data-alt="The start screen and the home screen" aria-label="Screenshot 2"><img src="images/autospotter-2.webp" alt=""></button>
+                <button data-src="images/autospotter-3.webp" data-alt="The leaderboard" aria-label="Screenshot 3"><img src="images/autospotter-3.webp" alt=""></button>
+                <button data-src="images/autospotter-4.webp" data-alt="The app icon on a phone" aria-label="Screenshot 4"><img src="images/autospotter-4.webp" alt=""></button>
+              </div>
+            </div>
+            <div class="body">
+              <div class="top">
+                <div><h3>Autospotter</h3><small>School project, 2024</small></div>
+              </div>
+              <p>Post the cars you see and compete for rewards. Designed without AI.</p>
+              <div class="badges"><span class="badge">Figma</span><span class="badge">App design</span></div>
+            </div>
+          </article>
+
+          <article class="project small injector" id="image-injector">
+            <div class="media">
+              <button class="stage" aria-label="Open the picture full size"><img src="images/injector-1.webp" alt="The program, and the pixels that hold the message marked in red"></button>
+              <div class="thumbs">
+                <button class="active" data-src="images/injector-1.webp" data-alt="The program, and the pixels that hold the message marked in red" aria-label="Screenshot 1"><img src="images/injector-1.webp" alt=""></button>
+                <button data-src="images/injector-2.webp" data-alt="The original picture and the one with a hidden message" aria-label="Screenshot 2"><img src="images/injector-2.webp" alt=""></button>
+                <button data-src="images/injector-3.webp" data-alt="Decoding the picture brings the message back" aria-label="Screenshot 3"><img src="images/injector-3.webp" alt=""></button>
+                <button data-src="images/injector-4.webp" data-alt="Decoding a picture with no message gives random symbols" aria-label="Screenshot 4"><img src="images/injector-4.webp" alt=""></button>
+              </div>
+            </div>
+            <div class="body">
+              <div class="top">
+                <div><h3>Image Injector</h3><small>Cyber security project</small></div>
+              </div>
+              <p>Hides a secret message in the pixels of a picture, and reads it back.</p>
+              <div class="badges"><span class="badge">Python</span><span class="badge">Steganography</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================== GAMES =========================== -->
+    <!-- ✏️ Stats are a snapshot from 15 December 2026: update them from Roblox now and then -->
+    <section id="games" style="padding-top: 20px">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Roblox games</h2>
+          <p>Three games, made as wckds. Together they have 11K+ visits, and they're free to play.</p>
+        </div>
+
+        <div class="games">
+
+          <article class="project inflate" id="inflate-a-pet">
+            <div class="media">
+              <button class="stage" aria-label="Open the picture full size"><img src="images/inflate-a-pet-1.webp" alt="Inflate a Pet: players in a snowy world holding pet balloons"></button>
+              <div class="thumbs">
+                <button class="active" data-src="images/inflate-a-pet-1.webp" data-alt="Inflate a Pet: players in a snowy world holding pet balloons" aria-label="Screenshot 1"><img src="images/inflate-a-pet-1.webp" alt=""></button>
+                <button data-src="images/inflate-a-pet-2.webp" data-alt="Inflate a Pet, second screenshot" aria-label="Screenshot 2"><img src="images/inflate-a-pet-2.webp" alt=""></button>
+                <button data-src="images/inflate-a-pet-3.webp" data-alt="Inflate a Pet, third screenshot" aria-label="Screenshot 3"><img src="images/inflate-a-pet-3.webp" alt=""></button>
+              </div>
+            </div>
+            <div class="body">
+              <div class="top">
+                <img src="images/inflate-a-pet-icon.webp" alt="">
+                <div><h3>Inflate a Pet</h3><small>November 2026</small></div>
+              </div>
+              <div class="badges"><span class="badge hot">Newest</span><span class="badge">Simulator</span></div>
+              <p>Blow up pet balloons and float past space. The higher you float, the rarer your pet gets.</p>
+              <div class="stats">
+                <div class="stat"><b>3.1K+</b><small>visits</small></div>
+                <div class="stat"><b>88</b><small>favorites</small></div>
+                <div class="stat"><b>60+</b><small>pets</small></div>
+              </div>
+              <a class="btn btn-play" href="https://www.roblox.com/games/111351325823435/Inflate-a-Pet" target="_blank" rel="noopener">Play on Roblox</a>
+            </div>
+          </article>
+
+          <article class="project steal" id="steal-a-package">
+            <div class="media">
+              <button class="stage" aria-label="Open the picture full size"><img src="images/steal-a-package-1.webp" alt="Steal a Package: a worker sneaking a golden jackpot package off the conveyor belt"></button>
+              <div class="thumbs">
+                <button class="active" data-src="images/steal-a-package-1.webp" data-alt="Steal a Package: a worker sneaking a golden jackpot package off the conveyor belt" aria-label="Screenshot 1"><img src="images/steal-a-package-1.webp" alt=""></button>
+                <button data-src="images/steal-a-package-2.webp" data-alt="Steal a Package, second screenshot" aria-label="Screenshot 2"><img src="images/steal-a-package-2.webp" alt=""></button>
+                <button data-src="images/steal-a-package-3.webp" data-alt="Steal a Package, third screenshot" aria-label="Screenshot 3"><img src="images/steal-a-package-3.webp" alt=""></button>
+              </div>
+            </div>
+            <div class="body">
+              <div class="top">
+                <img src="images/steal-a-package-icon.webp" alt="">
+                <div><h3>Steal a Package</h3><small>November 2026</small></div>
+              </div>
+              <div class="badges"><span class="badge hot">Most played</span><span class="badge">Simulator</span></div>
+              <p>Sort parcels into the right crate and get paid, or hide the good ones when the boss isn't looking.</p>
+              <div class="stats">
+                <div class="stat"><b>7.6K+</b><small>visits</small></div>
+                <div class="stat"><b>98</b><small>favorites</small></div>
+                <div class="stat"><b>50</b><small>items</small></div>
+              </div>
+              <a class="btn btn-play" href="https://www.roblox.com/games/83756787527832/Steal-a-Package" target="_blank" rel="noopener">Play on Roblox</a>
+            </div>
+          </article>
+
+          <article class="project hive" id="the-hive">
+            <div class="media">
+              <button class="stage" aria-label="Open the picture full size"><img src="images/the-hive-1.webp" alt="The Hive: a blocky bee flying past the dock"></button>
+              <div class="thumbs">
+                <button class="active" data-src="images/the-hive-1.webp" data-alt="The Hive: a blocky bee flying past the dock" aria-label="Screenshot 1"><img src="images/the-hive-1.webp" alt=""></button>
+                <button data-src="images/the-hive-2.webp" data-alt="The Hive, second screenshot" aria-label="Screenshot 2"><img src="images/the-hive-2.webp" alt=""></button>
+                <button data-src="images/the-hive-3.webp" data-alt="The Hive, third screenshot" aria-label="Screenshot 3"><img src="images/the-hive-3.webp" alt=""></button>
+              </div>
+            </div>
+            <div class="body">
+              <div class="top">
+                <img src="images/the-hive-icon.webp" alt="">
+                <div><h3>The Hive</h3><small>April 2026</small></div>
+              </div>
+              <div class="badges"><span class="badge hot">First game</span><span class="badge">Tycoon</span></div>
+              <p>Turn an ocean rig into a buzzing island. Gather ingredients, craft goods and fill orders.</p>
+              <div class="stats">
+                <div class="stat"><b>900+</b><small>visits</small></div>
+                <div class="stat"><b>20</b><small>per server</small></div>
+                <div class="stat"><b>Co-op</b><small>or solo</small></div>
+              </div>
+              <a class="btn btn-play" href="https://www.roblox.com/games/116192223553235/The-Hive" target="_blank" rel="noopener">Play on Roblox</a>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="studio">
+          <img src="images/wckds-logo.webp" alt="wckds logo">
+          <div>
+            <h3>wckds</h3>
+            <p>The studio behind the games. Videos and full details are on its own site.</p>
+          </div>
+          <div class="btns">
+            <a class="btn btn-white" href="https://kikivinko.github.io/wckds/" target="_blank" rel="noopener">wckds site</a>
+            <a class="btn btn-ghost" href="https://www.roblox.com/communities/35952794/wckds" target="_blank" rel="noopener">Roblox group</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================== ABOUT =========================== -->
+    <section id="about">
+      <div class="wrap about">
+        <h2>About me</h2>
+        <div>
+          <!-- ✏️ EDIT: add your school, what you want to learn, what work you're looking for -->
+          <p>I have a diploma in mechatronics, and now I study IT at the University of Maribor. I learn best by making things people can use. That's been a road trip planner, a video maker for a client, a tool that hides messages in pictures and a rolling BB-8. On Roblox it's games that are quick to pick up and keep growing with updates.</p>
+          <dl class="tools">
+            <div><dt>Web</dt><dd><span class="badge">React</span><span class="badge">TypeScript</span><span class="badge">JavaScript</span><span class="badge">Tailwind CSS</span><span class="badge">Vite</span><span class="badge">HTML and CSS</span></dd></div>
+            <div><dt>Tools</dt><dd><span class="badge">Python</span><span class="badge">ElevenLabs API</span></dd></div>
+            <div><dt>Design</dt><dd><span class="badge">Figma</span></dd></div>
+            <div><dt>Robots</dt><dd><span class="badge">FANUC</span><span class="badge">C++</span><span class="badge">Arduino</span><span class="badge">Electronics</span><span class="badge">Blynk</span></dd></div>
+            <div><dt>Games</dt><dd><span class="badge">Roblox Studio</span><span class="badge">Luau</span><span class="badge">Godot</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================== CONTACT =========================== -->
+    <section id="contact">
+      <div class="wrap contact">
+        <div>
+          <h2>Find me online</h2>
+          <p>I'm KikiVinko on GitHub, and my games are in the wckds group on Roblox.</p>
+        </div>
+        <div class="btns">
+          <a class="btn btn-white" href="https://github.com/KikiVinko" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-ghost" href="https://www.roblox.com/communities/35952794/wckds" target="_blank" rel="noopener">Roblox group</a>
+          <!-- ✏️ EDIT: want people to email you? Remove the arrows around the next line and add your address
+          <a class="btn btn-ghost" href="mailto:YOU@EXAMPLE.COM">Email me</a> -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Kristjan Vinko. Not affiliated with Roblox Corporation.</div>
+  </footer>
+
+  <dialog id="lightbox" aria-label="Full size picture or video"></dialog>
+
+  <script>
+    // Galleries: a thumbnail swaps the big picture, the big picture opens full size.
+    const lightbox = document.getElementById('lightbox');
+
+    document.querySelectorAll('.project').forEach(card => {
+      const stage = card.querySelector('.stage');
+      const main = stage.querySelector('img');
+      const caption = card.querySelector('.caption');
+
+      card.querySelectorAll('.thumbs button').forEach(btn => btn.addEventListener('click', () => {
+        card.querySelector('.thumbs .active').classList.remove('active');
+        btn.classList.add('active');
+        main.src = btn.dataset.src;
+        main.alt = btn.dataset.alt;
+        stage.classList.toggle('video', 'video' in btn.dataset);
+        stage.ariaLabel = btn.dataset.video ? 'Play the video' : 'Open the picture full size';
+        if (caption) caption.textContent = btn.dataset.alt;
+      }));
+
+      stage.addEventListener('click', () => {
+        const video = card.querySelector('.thumbs .active').dataset.video;
+        const file = video?.endsWith('.mp4');
+        const big = document.createElement(file ? 'video' : video ? 'iframe' : 'img');
+        if (file) {
+          Object.assign(big, { src: video, controls: true, autoplay: true, muted: true, loop: true, playsInline: true });
+        } else if (video) {
+          big.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+          big.referrerPolicy = 'strict-origin-when-cross-origin';
+          big.title = main.alt;
+          big.src = `https://www.youtube-nocookie.com/embed/${video}?autoplay=1&rel=0`;
+        } else {
+          big.src = main.src;
+          big.alt = main.alt;
+        }
+        lightbox.replaceChildren(big);
+        lightbox.showModal();
+      });
+    });
+
+    lightbox.addEventListener('click', e => { if (e.target.tagName !== 'VIDEO') lightbox.close(); });   // Escape closes it too
+    lightbox.addEventListener('close', () => lightbox.replaceChildren());   // stops the video
+  </script>
+</body>
+</html>
