@@ -245,6 +245,10 @@
     /* three game cards side by side */
     .games { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
     .games .project { grid-template-columns: 1fr; grid-template-rows: auto 1fr; margin: 0; }
+    .games .stage, .games .thumbs img { aspect-ratio: 16 / 10; }   /* gameplay screenshots are 16:10 */
+    .games .stage img, .games .thumbs img { object-position: 0 50%; }
+    .games .steal .stage img, .games .steal .thumbs img { object-position: 50% 50%; }
+    .games .thumbs { grid-template-columns: repeat(4, 1fr); }
     .games .body { padding: 12px 22px 24px; }
     .games .top { gap: 14px; margin-bottom: 14px; }
     .games .top img { width: 54px; height: 54px; border-radius: 14px; }
@@ -596,9 +600,10 @@
             <div class="media">
               <button class="stage" aria-label="Open the picture full size"><img src="images/inflate-a-pet-1.webp" alt="Inflate a Pet: players in a snowy world holding pet balloons"></button>
               <div class="thumbs">
-                <button class="active" data-src="images/inflate-a-pet-1.webp" data-alt="Inflate a Pet: players in a snowy world holding pet balloons" aria-label="Screenshot 1"><img src="images/inflate-a-pet-1.webp" alt=""></button>
-                <button data-src="images/inflate-a-pet-2.webp" data-alt="Inflate a Pet, second screenshot" aria-label="Screenshot 2"><img src="images/inflate-a-pet-2.webp" alt=""></button>
-                <button data-src="images/inflate-a-pet-3.webp" data-alt="Inflate a Pet, third screenshot" aria-label="Screenshot 3"><img src="images/inflate-a-pet-3.webp" alt=""></button>
+                <button class="active" data-src="images/inflate-a-pet-1.webp" data-alt="Inflate a Pet: players in a snowy world holding pet balloons" aria-label="Roblox thumbnail"><img src="images/inflate-a-pet-1.webp" alt=""></button>
+                <button data-src="images/inflate-a-pet-play-1.webp" data-alt="Blowing up a gingerbread bear balloon up in the sky" aria-label="Gameplay 1"><img src="images/inflate-a-pet-play-1.webp" alt=""></button>
+                <button data-src="images/inflate-a-pet-play-2.webp" data-alt="Walking to the inflate pad with a bunch of pet balloons" aria-label="Gameplay 2"><img src="images/inflate-a-pet-play-2.webp" alt=""></button>
+                <button data-src="images/inflate-a-pet-play-3.webp" data-alt="The Balloon Shop, with the winter pets" aria-label="Gameplay 3"><img src="images/inflate-a-pet-play-3.webp" alt=""></button>
               </div>
             </div>
             <div class="body">
@@ -621,9 +626,10 @@
             <div class="media">
               <button class="stage" aria-label="Open the picture full size"><img src="images/steal-a-package-1.webp" alt="Steal a Package: a worker sneaking a golden jackpot package off the conveyor belt"></button>
               <div class="thumbs">
-                <button class="active" data-src="images/steal-a-package-1.webp" data-alt="Steal a Package: a worker sneaking a golden jackpot package off the conveyor belt" aria-label="Screenshot 1"><img src="images/steal-a-package-1.webp" alt=""></button>
-                <button data-src="images/steal-a-package-2.webp" data-alt="Steal a Package, second screenshot" aria-label="Screenshot 2"><img src="images/steal-a-package-2.webp" alt=""></button>
-                <button data-src="images/steal-a-package-3.webp" data-alt="Steal a Package, third screenshot" aria-label="Screenshot 3"><img src="images/steal-a-package-3.webp" alt=""></button>
+                <button class="active" data-src="images/steal-a-package-1.webp" data-alt="Steal a Package: a worker sneaking a golden jackpot package off the conveyor belt" aria-label="Roblox thumbnail"><img src="images/steal-a-package-1.webp" alt=""></button>
+                <button data-src="images/steal-a-package-play-1.webp" data-alt="Sort the package into the right cart, or hold to steal it" aria-label="Gameplay 1"><img src="images/steal-a-package-play-1.webp" alt=""></button>
+                <button data-src="images/steal-a-package-play-2.webp" data-alt="Packages on the belt while the boss is on the floor" aria-label="Gameplay 2"><img src="images/steal-a-package-play-2.webp" alt=""></button>
+                <button data-src="images/steal-a-package-play-3.webp" data-alt="Caught by the boss" aria-label="Gameplay 3"><img src="images/steal-a-package-play-3.webp" alt=""></button>
               </div>
             </div>
             <div class="body">
@@ -646,9 +652,10 @@
             <div class="media">
               <button class="stage" aria-label="Open the picture full size"><img src="images/the-hive-1.webp" alt="The Hive: a blocky bee flying past the dock"></button>
               <div class="thumbs">
-                <button class="active" data-src="images/the-hive-1.webp" data-alt="The Hive: a blocky bee flying past the dock" aria-label="Screenshot 1"><img src="images/the-hive-1.webp" alt=""></button>
-                <button data-src="images/the-hive-2.webp" data-alt="The Hive, second screenshot" aria-label="Screenshot 2"><img src="images/the-hive-2.webp" alt=""></button>
-                <button data-src="images/the-hive-3.webp" data-alt="The Hive, third screenshot" aria-label="Screenshot 3"><img src="images/the-hive-3.webp" alt=""></button>
+                <button class="active" data-src="images/the-hive-1.webp" data-alt="The Hive: a blocky bee flying past the dock" aria-label="Roblox thumbnail"><img src="images/the-hive-1.webp" alt=""></button>
+                <button data-src="images/the-hive-play-1.webp" data-alt="Collecting raspberries by the water" aria-label="Gameplay 1"><img src="images/the-hive-play-1.webp" alt=""></button>
+                <button data-src="images/the-hive-play-2.webp" data-alt="Crafting: put the ingredients in the pot in the right order" aria-label="Gameplay 2"><img src="images/the-hive-play-2.webp" alt=""></button>
+                <button data-src="images/the-hive-play-3.webp" data-alt="The storage, full of collected and crafted items" aria-label="Gameplay 3"><img src="images/the-hive-play-3.webp" alt=""></button>
               </div>
             </div>
             <div class="body">
